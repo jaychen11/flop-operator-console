@@ -1,0 +1,15 @@
+services:
+  console:
+    build: .
+    ports:
+      - "127.0.0.1:38471:38471"
+    environment:
+      FLOP_BIND_HOST: 0.0.0.0
+      PORT: "38471"
+      FLOP_CONSOLE_HOME: /data
+    volumes:
+      - flop-console-data:/data
+    restart: unless-stopped
+
+volumes:
+  flop-console-data:
